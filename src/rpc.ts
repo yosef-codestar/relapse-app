@@ -89,7 +89,22 @@ setInterval(() => { if (streams.size) void syncOnce().catch(() => {}); }, 3000);
 async function execute(target: unknown, source: string) {
   const targets = !target || target === "all" ? [...clients.values()] : [clients.get(String(target))].filter((c): c is Client => !!c);
   if (!targets.length) throw new Error("No client attached.");
-  await Promise.all(targets.map(c => c.mainChannel.execute(source, { name: "ui.luau" })));
+  await Promise.all(targets.map(async c => {
+    const main = c.mainChannel;
+    if (!main.ready) {
+      log("info", "Waiting for the executor to be ready. Join a game if you have not yet.");
+      let timer: NodeJS.Timeout | undefined;
+      const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Executor is not ready after 30 seconds. Join a game and try again.")), 30000);
+      });
+      try {
+        await Promise.race([main.waitFor("status", status => status.ready), timeout]);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    await main.execute(source, { name: "ui.luau" });
+  }));
 }
 
 type Args = Record<string, unknown>;
