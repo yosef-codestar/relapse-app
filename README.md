@@ -1,4 +1,4 @@
-# Relapse App
+# Potassium Ui for relapse 
 
 A local web and desktop UI for the Relapse executor on Linux. It runs a small HTTP server on `127.0.0.1`, serves a prebuilt editor UI from `public/`, and talks to running Relapse clients through [`relapsesdk`](https://www.npmjs.com/package/relapsesdk). You can run it in a browser or wrap it in an Electron window.
 
