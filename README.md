@@ -16,6 +16,20 @@ npm start
 
 then open `http://127.0.0.1:3000` in your browser. to use the desktop window instead of the browser, run `npm run app` in place of `npm start`. launch Sober and join a game before you press attach so the UI can find a client.
 
+### native window with tauri (wayland)
+
+the tauri build opens the ui in a native window and not in a browser tab. it runs on wayland through webkitgtk. you need rust and the webkit2gtk-4.1 package installed (on arch: `sudo pacman -S rust webkit2gtk-4.1`).
+
+```bash
+npm install
+npm run tauri:build
+./src-tauri/target/release/potassium-ui
+```
+
+for development use `npm run tauri:dev`. the app starts the node server for you on a free port, so you do not need to run `npm start`. run it from the project folder or set `POTASSIUM_ROOT` to the project path.
+
+attach only finds a client that was started through the relapse launcher. if attach says no client was found, close any sober that was started on its own, start `relapse-launcher`, join a game and press attach again.
+
 ## Features
 
 - script editor UI with a file tree for the `scripts/` and `autoexec/` folders (create, rename, move, delete)
@@ -65,6 +79,8 @@ Other scripts:
 | `npm run build` | Compile `src/` to `dist/` with `tsc` |
 | `npm run check` | Type-check without emitting files |
 | `npm run dev` | Build, then start the server |
+| `npm run tauri:dev` | Build, then run the native tauri window in dev mode |
+| `npm run tauri:build` | Build, then compile the native tauri binary |
 
 ## Project layout
 
@@ -75,6 +91,7 @@ src/
   static.ts     Static file server for public/
   electron.ts   Electron main process
   main.ts       Small CLI example that connects to a client and runs a script
+src-tauri/      Native tauri window that starts the node server
 public/         Prebuilt UI bundle (served as is)
 scripts/        Your scripts (created on first run)
 autoexec/       Scripts for autoexec (created on first run)

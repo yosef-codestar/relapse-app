@@ -9,7 +9,10 @@
     "check": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.js",
     "dev": "tsc -p tsconfig.json && node dist/server.js",
-    "app": "tsc -p tsconfig.json && electron ."
+    "app": "tsc -p tsconfig.json && electron .",
+    "tauri": "tauri",
+    "tauri:dev": "tsc -p tsconfig.json && tauri dev",
+    "tauri:build": "tsc -p tsconfig.json && tauri build --no-bundle"
   },
   "keywords": [],
   "type": "module",
@@ -17,6 +20,7 @@
     "relapsesdk": "^0.2.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
     "@types/node": "^26.6.11",
     "electron": "^45.5.0",
     "typescript": "^7.0.2"
