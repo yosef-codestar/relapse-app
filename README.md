@@ -2,6 +2,20 @@
 
 a local web and desktop UI for the Relapse It runs a small http server on `127.0.0.1`, serves a prebuilt editor UI from `public/`, and talks to running Relapse clients through [`relapsesdk`](https://www.npmjs.com/package/relapsesdk). you can run it in a browser or wrap it in an electron window.
 
+## How to run
+
+you need Node.js 20 or newer and git installed. open a terminal and run these commands one by one:
+
+```bash
+git clone https://github.com/yosef-codestar/relapse-app.git
+cd relapse-app
+npm install
+npm run build
+npm start
+```
+
+then open `http://127.0.0.1:3000` in your browser. to use the desktop window instead of the browser, run `npm run app` in place of `npm start`. launch Sober and join a game before you press attach so the UI can find a client.
+
 ## Features
 
 - script editor UI with a file tree for the `scripts/` and `autoexec/` folders (create, rename, move, delete)
