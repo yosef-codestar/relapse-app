@@ -1,15 +1,15 @@
 # Potassium Ui for relapse 
 
-a local web and desktop UI for the Relapse It runs a baby http server on `127.0.0.1`, serves a prebuilt editor UI from `public/`, and talks to running Relapse clients through [`relapsesdk`](https://www.npmjs.com/package/relapsesdk). you can run it in a browser or wrap it in an electron window.
+a local web and desktop UI for the Relapse It runs a small http server on `127.0.0.1`, serves a prebuilt editor UI from `public/`, and talks to running Relapse clients through [`relapsesdk`](https://www.npmjs.com/package/relapsesdk). you can run it in a browser or wrap it in an electron window.
 
 ## Features
 
-- Script editor UI with a file tree for the `scripts/` and `autoexec/` folders (create, rename, move, delete)
-- Auto-discovers running Relapse clients and attaches to them (re-checked every 3 seconds)
-- Run the current script on one client or on all attached clients
-- Live console that streams client logs to the UI over Server-Sent Events
-- Optional Electron shell: single-instance, sandboxed, external links open in your default browser
-- Optional Discord Rich Presence launcher wrapper
+- script editor UI with a file tree for the `scripts/` and `autoexec/` folders (create, rename, move, delete)
+- auto-discovers running Relapse clients and attaches to them (re-checked every 3 seconds)
+- run the current script on one client or on all attached clients
+- live console that streams client logs to the UI over Server-Sent Events
+- optional Electron shell: single-instance, sandboxed, external links open in your default browser
+- optional Discord Rich Presence launcher wrapper
 
 ## Requirements
 
@@ -75,16 +75,16 @@ The server only listens on `127.0.0.1`, and file operations are restricted to th
 
 `presence/relapse-rpc.mjs` starts the Relapse launcher and shows a Discord status while it runs.
 
-1. Create an application at the [Discord Developer Portal](https://discord.com/developers/applications) and copy its Application ID.
-2. Copy the template and fill it in:
+1. create an application at the [Discord Developer Portal](https://discord.com/developers/applications) and copy its application ID.
+2. copy the template and fill it in:
 
    ```bash
    cp presence/config.example.json presence/config.json
    ```
 
-3. Set `clientId` to your Application ID. You can also set it with the `RELAPSE_RPC_CLIENT_ID` environment variable.
-4. Set `launcher` in `config.json` to the path of your `relapse-launcher`. The built-in default is a path on the author's machine and will not exist on yours.
-5. Start it with `presence/relapse`.
+3. set `clientId` to your application ID. You can also set it with the `RELAPSE_RPC_CLIENT_ID` environment variable.
+4. set `launcher` in `config.json` to the path of your `relapse-launcher`. The built-in default is a path on the author's machine and will not exist on yours.
+5. start it with `presence/relapse`.
 
 `presence/config.json` is git-ignored so your own settings stay local.
 
@@ -93,5 +93,4 @@ The server only listens on `127.0.0.1`, and file operations are restricted to th
 The UI in `public/` is a prebuilt bundle. After replacing it with a new build, run `python tools/patch-ui.py public/assets/<bundle>.js` to point it at this app's `/rpc` and `/events` endpoints. The script aborts if any patch site is not found exactly once, so a changed bundle fails loudly instead of being half-patched.
 
 ## Disclaimer
-
-This project is not affiliated with Roblox or the Relapse developers. Running scripts in online games may violate their terms of service. Use it at your own risk.
+not affilated with perm and his stuff 
